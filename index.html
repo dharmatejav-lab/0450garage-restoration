@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0450 Garage · Restoration & Parts</title>
+<meta name="description" content="0450 Garage Restoration: classic bike and car restoration in your hometown. Free doorstep inspection, transparent quotes, trusted local mechanics and paint booths, and genuine spare parts sourced for you.">
+<style>
+/* =========================================================================
+   0450 GARAGE · RESTORATION & PARTS
+   Everything is scoped under .g450 so this block can be dropped into the
+   main 0450 Garage site later without clashing with its styles.
+   ========================================================================= */
+.g450{
+  --bg:#0f0f10; --bg2:#17171a; --card:#1d1d21; --line:#2c2c32;
+  --ink:#f3efe6; --muted:#a8a39a; --accent:#f2b705; --accent2:#d9480f;
+  --ok:#3fb950; --warn:#e3b341; --slow:#f0883e; --rare:#bc8cff;
+  --r:14px; --max:1120px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.g450 *{box-sizing:border-box;margin:0;padding:0}
+.g450 a{color:inherit}
+.g450 img{max-width:100%;display:block}
+.g450 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.g450 section{padding:72px 0;border-bottom:1px solid var(--line)}
+.g450 h1,.g450 h2,.g450 h3{line-height:1.15;letter-spacing:-.01em}
+.g450 h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:10px}
+.g450 h3{font-size:1.1rem;margin-bottom:6px}
+.g450 .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.g450 .lead{color:var(--muted);max-width:680px;font-size:1.05rem}
+.g450 .muted{color:var(--muted)}
+.g450 .small{font-size:.85rem}
+
+/* Buttons */
+.g450 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:.98rem;transition:transform .15s,background .15s}
+.g450 .btn:hover{transform:translateY(-1px)}
+.g450 .btn-primary{background:var(--accent);color:#111}
+.g450 .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.g450 .btn-wa{background:#25d366;color:#0b2e17}
+
+/* Nav */
+.g450 .nav{position:sticky;top:0;z-index:20;background:rgba(15,15,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.g450 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.g450 .logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.g450 .plate{display:inline-block;background:#fff;color:#111;border:2px solid #111;outline:2px solid #fff;border-radius:5px;padding:1px 8px;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-weight:800;letter-spacing:.08em}
+.g450 .nav-links{display:flex;gap:22px;font-size:.92rem}
+.g450 .nav-links a{text-decoration:none;color:var(--muted)}
+.g450 .nav-links a:hover{color:var(--ink)}
+@media (max-width:860px){.g450 .nav-links{display:none}}
+@media (max-width:520px){.g450 .logo .muted{display:none}}
+.g450 .nav .btn{white-space:nowrap}
+
+/* Hero */
+.g450 .hero{padding:80px 0 72px;background:
+  radial-gradient(900px 400px at 85% -10%, rgba(242,183,5,.16), transparent 60%),
+  radial-gradient(700px 400px at -10% 110%, rgba(217,72,15,.14), transparent 60%), var(--bg)}
+.g450 .hero h1{font-size:clamp(2.2rem,6vw,3.8rem);margin-bottom:18px}
+.g450 .hero h1 em{font-style:normal;color:var(--accent)}
+.g450 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 30px}
+.g450 .chips{display:flex;flex-wrap:wrap;gap:10px}
+.g450 .chip{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--muted)}
+.g450 .chip b{color:var(--ink)}
+
+/* Grids & cards */
+.g450 .grid{display:grid;gap:18px;margin-top:34px}
+.g450 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g450 .g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g450 .g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g450 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.g450 .card .ico{font-size:1.6rem;margin-bottom:10px}
+.g450 .card ul{list-style:none;margin-top:10px}
+.g450 .card li{padding:5px 0 5px 22px;position:relative;color:var(--muted);font-size:.93rem}
+.g450 .card li::before{content:"";position:absolute;left:4px;top:13px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+
+/* Steps */
+.g450 .steps{counter-reset:s;display:grid;gap:14px;margin-top:34px}
+.g450 .step{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.g450 .step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:1.35rem;color:#111;background:var(--accent);border-radius:10px;height:56px;display:grid;place-items:center}
+.g450 .step p{color:var(--muted);font-size:.95rem}
+.g450 .step .tag{display:inline-block;margin-top:8px;font-size:.78rem;color:var(--accent);border:1px solid rgba(242,183,5,.35);border-radius:6px;padding:2px 8px}
+
+/* Featured build */
+.g450 .build{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;margin-top:34px}
+@media (max-width:860px){.g450 .build{grid-template-columns:1fr}}
+.g450 .build-photo{aspect-ratio:4/3;border-radius:var(--r);border:1px dashed var(--line);background:
+  repeating-linear-gradient(45deg,#1a1a1e 0 14px,#1f1f24 14px 28px);display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px;overflow:hidden}
+.g450 .build-photo img{width:100%;height:100%;object-fit:cover}
+.g450 .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.g450 .ba .card{padding:14px}
+.g450 .ba b{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+
+/* Parts catalogue */
+.g450 .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;font-size:.85rem;color:var(--muted)}
+.g450 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.g450 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.g450 .filters input,.g450 .filters select{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:.95rem;min-width:0}
+.g450 .filters input{flex:1 1 240px}
+.g450 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.g450 .seg button{background:var(--bg2);color:var(--muted);border:0;padding:11px 16px;font-weight:600;cursor:pointer;font-size:.9rem}
+.g450 .seg button.on{background:var(--accent);color:#111}
+.g450 .parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
+.g450 .part{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.g450 .part .top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.g450 .part h4{font-size:1rem}
+.g450 .part .cat{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.g450 .part p{font-size:.87rem;color:var(--muted)}
+.g450 .badge{font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;border:1px solid}
+.g450 .b-local{color:var(--ok);border-color:rgba(63,185,80,.4);background:rgba(63,185,80,.08)}
+.g450 .b-whole{color:var(--warn);border-color:rgba(227,179,65,.4);background:rgba(227,179,65,.08)}
+.g450 .b-order{color:var(--slow);border-color:rgba(240,136,62,.4);background:rgba(240,136,62,.08)}
+.g450 .b-rare{color:var(--rare);border-color:rgba(188,140,255,.4);background:rgba(188,140,255,.08)}
+.g450 .part .ask{margin-top:auto;align-self:flex-start;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:.84rem;cursor:pointer}
+.g450 .part .ask:hover{border-color:var(--accent);color:var(--accent)}
+.g450 .empty{color:var(--muted);padding:20px 0}
+
+/* Grades table */
+.g450 .tbl{width:100%;border-collapse:collapse;margin-top:30px;font-size:.93rem}
+.g450 .tbl th,.g450 .tbl td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+.g450 .tbl th{color:var(--accent);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.g450 .tbl td:first-child{font-weight:700;white-space:nowrap}
+.g450 .tbl-wrap{overflow-x:auto}
+
+/* FAQ */
+.g450 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
+.g450 summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.g450 summary::-webkit-details-marker{display:none}
+.g450 summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
+.g450 details[open] summary::after{content:"–"}
+.g450 details p{color:var(--muted);margin-top:10px;font-size:.95rem}
+
+/* Forms */
+.g450 form{display:grid;gap:14px;margin-top:26px}
+.g450 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.g450 .row{grid-template-columns:1fr}}
+.g450 label{font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+.g450 input,.g450 select,.g450 textarea{width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:.95rem}
+.g450 input:focus,.g450 select:focus,.g450 textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.g450 textarea{min-height:110px;resize:vertical}
+.g450 .checks{display:flex;flex-wrap:wrap;gap:10px}
+.g450 .checks label{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);cursor:pointer}
+.g450 .checks input{width:auto}
+.g450 .tabs{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:26px}
+.g450 .tabs button{background:var(--bg2);color:var(--muted);border:0;padding:12px 20px;font-weight:700;cursor:pointer;font-size:.95rem}
+.g450 .tabs button.on{background:var(--accent);color:#111}
+.g450 .hide{display:none!important}
+.g450 .note{font-size:.82rem;color:var(--muted)}
+
+/* Callout & footer */
+.g450 .callout{border:1px solid rgba(242,183,5,.35);background:rgba(242,183,5,.06);border-radius:var(--r);padding:20px 22px;margin-top:26px}
+.g450 .callout b{color:var(--accent)}
+.g450 footer{padding:40px 0 90px;color:var(--muted);font-size:.9rem}
+.g450 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+.g450 footer a{color:var(--ink)}
+.g450 .fab{position:fixed;right:18px;bottom:18px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+</style>
+</head>
+<body style="margin:0;background:#0f0f10">
+<div class="g450" id="g450-root">
+
+<!-- ============================== NAV ============================== -->
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="plate">0450</span> GARAGE <span class="muted small" style="font-weight:600">· Restoration</span></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#parts">Spare parts</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-primary" href="#enquire" style="padding:9px 16px;font-size:.88rem">Get a quote</a>
+  </div>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">0450 Garage · Restoration & Spare Parts</div>
+    <h1>Your old bike or car,<br><em>brought back to life</em> at home.</h1>
+    <p class="lead">We come to you, inspect the vehicle and give you a clear, itemised quote. Once you approve it, the work is done right in <span data-cfg="town">your town</span> by mechanics and paint booths we trust. We find every part, check every stage and hand the vehicle back to you finished.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#enquire">Book an inspection</a>
+      <a class="btn btn-wa" data-wa="Hi 0450 Garage, I'd like to know more about restoring my vehicle." href="#">WhatsApp us</a>
+      <a class="btn btn-ghost" href="#parts">Find a spare part</a>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>Bikes, scooters & cars</b></span>
+      <span class="chip">Doorstep inspection</span>
+      <span class="chip">Written, itemised quote</span>
+      <span class="chip">Parts billed at actual cost</span>
+      <span class="chip">Photo updates at every stage</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============================== ABOUT ============================== -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">Why "0450"</div>
+    <h2>A garage that began with our own machines.</h2>
+    <p class="lead">0450 Garage started in 2021 as a page about our own cars and bikes. We give every one of them a name, and most of them wear the <b>0450</b> registration number, which is where the name comes from. Restoration is the next step: we now bring the same care to <i>your</i> vehicle, working with local mechanics and suppliers in <span data-cfg="town">our hometown</span>.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ico">🔧</div><h3>Enthusiasts first</h3><p class="muted">Before we offered this to anyone else, we restored our own vehicles. We know which corners not to cut.</p></div>
+      <div class="card"><div class="ico">🤝</div><h3>Trusted local network</h3><p class="muted">We use mechanics, painters, upholsterers and platers we already know, so your money stays in the town and the work stays close to you.</p></div>
+      <div class="card"><div class="ico">📦</div><h3>We handle the parts hunt</h3><p class="muted">We search local shops, wholesalers, scrap yards and owner networks so you don't spend weeks hunting for one rare part.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== HOW IT WORKS ============================== -->
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>From first message to keys in hand.</h2>
+    <p class="lead">One point of contact from start to finish. You always know what is being done, who is doing it and what it costs.</p>
+    <div class="steps">
+      <div class="step"><div><h3>Share your vehicle</h3><p>Send us the make, model, year and a few photos on WhatsApp or through the form below. Tell us what you want: a full concours-level restoration, just getting it running again, or a custom build.</p><span class="tag">Takes 2 minutes</span></div></div>
+      <div class="step"><div><h3>On-site inspection</h3><p>We come to where the vehicle is. We check the frame and chassis, rust, engine (compression, noises, leaks), gearbox, electrics, suspension, brakes, tyres, body panels and paperwork (RC, chassis and engine numbers). Everything is photographed.</p><span class="tag" data-cfg-text="inspection">Inspection fee shown in Pricing</span></div></div>
+      <div class="step"><div><h3>Itemised quote</h3><p>You get a written quote with three parts: the <b>parts list</b> (with availability and genuine/aftermarket options), the <b>labour and paint</b> estimate from the workshop, and our <b>sourcing and coordination fee</b>. We also give you an estimated timeline.</p><span class="tag">No work starts without your OK</span></div></div>
+      <div class="step"><div><h3>Restoration, done locally</h3><p>Once you approve, the work happens right there in town with our trusted mechanic or paint booth. We source the parts, supervise each stage and send you photo and video updates: strip-down, rust treatment, primer, paint, assembly and testing.</p><span class="tag">Updates at every stage</span></div></div>
+      <div class="step"><div><h3>Test, handover & collect</h3><p>We road-test the vehicle and run a final checklist with you. You collect it from the workshop, and you get every bill, the list of parts fitted and care tips for the first few hundred kilometres.</p><span class="tag">Pay the balance on delivery</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SERVICES ============================== -->
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">Services</div>
+    <h2>Everything a restoration needs.</h2>
+    <p class="lead">Take a single service or the whole package. Every job starts with an inspection and a quote.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ico">🏍️</div><h3>Full restoration</h3><p class="muted">Frame-off, nut-and-bolt rebuild back to factory spec or better.</p>
+        <ul><li>Complete strip-down & cataloguing</li><li>Frame/chassis straightening & rust repair</li><li>Engine, gearbox & clutch rebuild</li><li>Paint, chrome, upholstery & decals</li><li>Fresh wiring, brakes, tyres, cables</li></ul></div>
+      <div class="card"><div class="ico">⚙️</div><h3>Engine & mechanical</h3><p class="muted">Get it running sweet without touching the looks.</p>
+        <ul><li>Top & bottom-end overhaul, reboring</li><li>Carburettor cleaning & tuning</li><li>Clutch, gearbox, chain & sprockets</li><li>Suspension & bearing refresh</li><li>Brake overhaul (drum & disc)</li></ul></div>
+      <div class="card"><div class="ico">🎨</div><h3>Body & paint</h3><p class="muted">Done in a trusted booth, never with a quick rattle-can job.</p>
+        <ul><li>Dent removal & panel beating</li><li>Rust treatment, filler & primer</li><li>Original-shade or custom colours</li><li>Pin-striping, decals & badges</li><li>Chrome re-plating & polishing</li></ul></div>
+      <div class="card"><div class="ico">💡</div><h3>Electricals</h3><p class="muted">Bring reliable electrics to a classic.</p>
+        <ul><li>Full rewiring with proper connectors</li><li>Headlamp, tail & indicator restoration</li><li>Battery, regulator & charging system</li><li>Optional LED and 12V conversions</li></ul></div>
+      <div class="card"><div class="ico">🪑</div><h3>Upholstery & trim</h3><p class="muted">The finishing touches that make it feel new.</p>
+        <ul><li>Seat foam & cover (stock or custom)</li><li>Car interiors, roof liners, mats</li><li>Rubber beadings, grips, footrests</li><li>Mirrors, emblems & trim pieces</li></ul></div>
+      <div class="card"><div class="ico">🛠️</div><h3>Mods & custom builds</h3><p class="muted">Café racers, scramblers, bobbers, restomods, and tasteful mods for cars.</p>
+        <ul><li>Build plan & parts list together</li><li>Exhausts, handlebars, lights, seats</li><li>Wheels, tyres & suspension upgrades</li><li>We advise on what is road-legal</li></ul></div>
+      <div class="card"><div class="ico">🔍</div><h3>Pre-purchase inspection</h3><p class="muted">Buying a classic? We inspect it before you pay.</p>
+        <ul><li>Condition & originality report</li><li>Matching chassis/engine numbers</li><li>Estimated restoration cost</li></ul></div>
+      <div class="card"><div class="ico">📄</div><h3>Paperwork guidance</h3><p class="muted">Old vehicles often come with old paperwork.</p>
+        <ul><li>RC, insurance & PUC checklist</li><li>Guidance on ownership transfer & NOC</li><li>Paint-colour change endorsement advice</li></ul></div>
+      <div class="card"><div class="ico">📦</div><h3>Parts sourcing only</h3><p class="muted">Doing it yourself? We'll just find the parts for you.</p>
+        <ul><li>Genuine, NOS, OEM-equivalent & reproduction</li><li>Local pickup or delivery</li><li>Fitment checked before dispatch</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== WHAT WE WORK ON ============================== -->
+<section id="vehicles">
+  <div class="wrap">
+    <div class="eyebrow">What we work on</div>
+    <h2>Classics, daily rides and forgotten gems.</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Motorcycles</h3><p class="muted">Classic and vintage two-strokes and four-strokes: Royal Enfield, Yamaha RX series, Yezdi/Jawa, Rajdoot, Hero Honda, Bajaj, Suzuki, Kawasaki-Bajaj and more.</p></div>
+      <div class="card"><h3>Scooters & mopeds</h3><p class="muted">Vespa, Bajaj Chetak/Super/Priya, LML, Lambretta, Kinetic, TVS mopeds and other small runabouts that are easy to fall for.</p></div>
+      <div class="card"><h3>Cars</h3><p class="muted">Premier Padmini, Ambassador, Maruti 800/Gypsy, Fiat, Willys/Mahindra jeeps, and modern-classic cars needing a full refresh.</p></div>
+    </div>
+    <p class="note" style="margin-top:16px">Don't see your vehicle? Ask anyway. If we can't source the parts or do the job properly, we'll tell you before you spend anything.</p>
+  </div>
+</section>
+
+<!-- ============================== FEATURED BUILD ============================== -->
+<section id="build">
+  <div class="wrap">
+    <div class="eyebrow">Our first build</div>
+    <h2 data-cfg="buildTitle">Our own classic, restored.</h2>
+    <div class="build">
+      <div class="build-photo" id="g450-build-photo">
+        <div><div style="font-size:2rem">📸</div><div>Add your restored bike's photo here<br><span class="small">(set <code>buildPhoto</code> in the config at the bottom of this file)</span></div></div>
+      </div>
+      <div>
+        <p class="lead" data-cfg="buildStory">Before we offered restoration to anyone, we did it on our own machine. We stripped it, sourced the parts locally and from wholesalers, rebuilt it and put it back on the road. It's the reason 0450 Restoration exists.</p>
+        <div class="ba">
+          <div class="card"><b>Before</b><span class="muted small" data-cfg="buildBefore">Tired paint, worn mechanicals, missing original parts.</span></div>
+          <div class="card"><b>After</b><span class="muted small" data-cfg="buildAfter">Fresh paint, rebuilt mechanicals, correct period parts, road-ready.</span></div>
+        </div>
+        <div style="margin-top:18px"><a class="btn btn-ghost" data-ig href="#">See more on Instagram</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PARTS ============================== -->
+<section id="parts">
+  <div class="wrap">
+    <div class="eyebrow">Spare parts & availability</div>
+    <h2>Looking for a part? We'll find it.</h2>
+    <p class="lead">We source from local shops, wholesale markets, dismantlers and owner networks. Below are the parts we're asked for most, with typical availability. Tap <b>Ask for this</b> and we'll confirm the price and stock for your exact model.</p>
+
+    <div class="legend">
+      <span><span class="dot" style="background:var(--ok)"></span>Local: usually same / next day</span>
+      <span><span class="dot" style="background:var(--warn)"></span>Wholesale: 2–5 days</span>
+      <span><span class="dot" style="background:var(--slow)"></span>On order: 1–3 weeks</span>
+      <span><span class="dot" style="background:var(--rare)"></span>Rare hunt: NOS / used, timeline varies</span>
+    </div>
+
+    <div class="filters">
+      <input id="g450-q" type="search" placeholder="Search parts: e.g. carburettor, seat, headlamp…" aria-label="Search parts">
+      <select id="g450-cat" aria-label="Category"></select>
+      <div class="seg" role="group" aria-label="Vehicle type">
+        <button data-v="all" class="on">All</button><button data-v="bike">Bike</button><button data-v="car">Car</button>
+      </div>
+    </div>
+    <div class="parts" id="g450-parts"></div>
+
+    <div class="callout">
+      <b>Part not listed?</b> Send us the part name and a photo, or the part number if you have it, with your vehicle model and year. If it exists, we'll track it down. <a href="#enquire" data-tab="parts" style="color:var(--accent)">Request a part →</a>
+    </div>
+
+    <div class="grid g4" style="margin-top:30px">
+      <div class="card"><h3>Genuine / OEM</h3><p class="muted small">Original manufacturer parts where they are still made. Best fit, highest price.</p></div>
+      <div class="card"><h3>NOS</h3><p class="muted small">"New Old Stock": original parts that were never fitted. Ideal for originality, but hard to find.</p></div>
+      <div class="card"><h3>OEM-equivalent</h3><p class="muted small">Quality aftermarket parts made to the original spec. Good value for wear items.</p></div>
+      <div class="card"><h3>Reproduction / used</h3><p class="muted small">Good-condition used or reproduction parts for discontinued models. Always checked before fitting.</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Availability shown is typical and differs by model and year. We confirm the exact price and stock before you pay.</p>
+  </div>
+</section>
+
+<!-- ============================== RESTORATION LEVELS ============================== -->
+<section id="levels">
+  <div class="wrap">
+    <div class="eyebrow">Restoration levels</div>
+    <h2>Pick how far you want to go.</h2>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Level</th><th>Best for</th><th>What's included</th><th>Typical time*</th></tr></thead>
+      <tbody>
+        <tr><td>Revive</td><td>Vehicles that have been standing and just need to run safely again</td><td>Service, carb clean, fluids, battery, brakes, tyres/tubes, cables, basic electrical fixes</td><td>3–7 days</td></tr>
+        <tr><td>Refresh</td><td>Runners that look tired</td><td>Revive + paint (tank/panels), chrome polish, seat, rubber parts, lights, decals</td><td>2–4 weeks</td></tr>
+        <tr><td>Full Restore</td><td>Classics you want back to factory look</td><td>Frame-off strip-down, rust repair, engine rebuild, full paint, re-plating, rewiring, upholstery, all wear parts</td><td>1–3 months</td></tr>
+        <tr><td>Custom Build</td><td>Café racers, scramblers, restomods</td><td>Design plan, fabrication, custom paint, upgraded parts, road-legal guidance</td><td>Planned per build</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:12px">*Times depend on the vehicle's condition and how quickly the parts can be found. Your quote will give your actual timeline.</p>
+  </div>
+</section>
+
+<!-- ============================== PRICING ============================== -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="eyebrow">Pricing & payments</div>
+    <h2>Transparent from the first rupee.</h2>
+    <p class="lead">Every vehicle is different, so we don't use fixed packages. Every quote has the same three parts, and you see each one separately.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ico">🧾</div><h3>1. Parts</h3><p class="muted">Billed at actual cost with supplier bills. You choose genuine, NOS, OEM-equivalent or reproduction for each item.</p></div>
+      <div class="card"><div class="ico">🔩</div><h3>2. Labour & paint</h3><p class="muted">Charged by the local mechanic or paint booth that does the work. We agree the estimate before work starts and share it with you.</p></div>
+      <div class="card"><div class="ico">🤝</div><h3>3. 0450 fee</h3><p class="muted">Our fee for parts sourcing, supervision, modification help and project management. It is fixed in your quote, with no surprises.</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Inspection</h3>
+        <p class="muted" data-cfg="inspectionText">Doorstep inspection within town limits. If you go ahead with the restoration, the inspection fee is adjusted against your bill.</p>
+      </div>
+      <div class="card">
+        <h3>Payment schedule</h3>
+        <ul>
+          <li data-cfg="pay1">Advance on approval, to buy parts</li>
+          <li data-cfg="pay2">Stage payment after body/paint or engine work</li>
+          <li data-cfg="pay3">Balance on delivery, after your test ride</li>
+          <li>UPI, bank transfer or cash, with a receipt every time</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><b>If the cost changes:</b> old vehicles can hide problems, such as a cracked crank case or rot under the paint. If we find something new, we stop, send you photos and a revised estimate, and continue only after you agree.</div>
+  </div>
+</section>
+
+<!-- ============================== PROMISES ============================== -->
+<section id="promise">
+  <div class="wrap">
+    <div class="eyebrow">Our promise</div>
+    <h2>What you can count on.</h2>
+    <div class="grid g4">
+      <div class="card"><h3>📷 Full visibility</h3><p class="muted small">Photos and videos at every stage. Ask for an update any time.</p></div>
+      <div class="card"><h3>🧾 Every bill shared</h3><p class="muted small">Parts and labour bills are handed over with the vehicle.</p></div>
+      <div class="card"><h3>♻️ Old parts returned</h3><p class="muted small">Every part we replace is returned to you, unless you'd rather we dispose of it.</p></div>
+      <div class="card"><h3>✅ Post-delivery support</h3><p class="muted small" data-cfg="warranty">Workmanship issues reported within the support period are fixed at no labour cost.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FAQ ============================== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>Questions people ask.</h2>
+    <div style="margin-top:26px">
+      <details><summary>Where is the work actually done?</summary><p>At trusted local workshops and paint booths in <span data-cfg="town">our town</span>. Where possible, the work happens close to where the vehicle is, so you can drop by and see progress.</p></details>
+      <details><summary>Do I need to transport the vehicle anywhere?</summary><p>No. We come to you for the inspection. If the vehicle can't be ridden to the workshop, we can arrange towing or a pickup vehicle at actual cost.</p></details>
+      <details><summary>Can I supply my own parts?</summary><p>Yes. We'll inspect them first. We can't take responsibility for parts we didn't source, but we'll tell you honestly if a part isn't good enough.</p></details>
+      <details><summary>My vehicle hasn't run in years. Is it worth restoring?</summary><p>Often, yes. The inspection tells you honestly what it will take. If the cost doesn't make sense compared with the vehicle's value, or what it means to you, we'll say so.</p></details>
+      <details><summary>Will it be 100% original?</summary><p>That depends on parts availability and your budget. Each item in the quote is marked as genuine, NOS, equivalent or reproduction, so you decide how original you want it to be.</p></details>
+      <details><summary>How long will it take?</summary><p>From a few days for a Revive to one to three months for a Full Restore. Rare parts are usually what takes longest, and your quote includes a realistic timeline.</p></details>
+      <details><summary>Do you handle paperwork or RTO work?</summary><p>We guide you through what's needed: RC condition, insurance, PUC, transfer, and the endorsement needed after a colour change. All official filings stay in your name.</p></details>
+      <details><summary>Do you do modifications?</summary><p>Yes, from small upgrades to full custom builds. We advise on what's road-legal and keep the original parts if you want to go back to stock later.</p></details>
+      <details><summary>Can I buy parts without a restoration?</summary><p>Absolutely. Use the parts request form below. We'll quote the price and availability and arrange pickup or delivery.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ENQUIRY ============================== -->
+<section id="enquire">
+  <div class="wrap">
+    <div class="eyebrow">Get started</div>
+    <h2>Tell us about your vehicle.</h2>
+    <p class="lead">Fill this in and it opens WhatsApp with your details ready to send. Attach a few photos there and we'll reply with next steps.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="on" data-tabbtn="resto">Restoration / service</button>
+      <button data-tabbtn="parts">Spare part request</button>
+    </div>
+
+    <!-- Restoration form -->
+    <form id="g450-form-resto" data-form="resto" novalidate>
+      <div class="row">
+        <label>Your name*<input name="Name" required></label>
+        <label>Phone / WhatsApp*<input name="Phone" type="tel" required></label>
+      </div>
+      <div class="row">
+        <label>Vehicle type*<select name="Type" required><option value="">Select…</option><option>Motorcycle</option><option>Scooter / moped</option><option>Car</option><option>Jeep / 4x4</option><option>Other</option></select></label>
+        <label>Make & model*<input name="Vehicle" placeholder="e.g. Yamaha RX 100" required></label>
+      </div>
+      <div class="row">
+        <label>Year (approx.)<input name="Year" inputmode="numeric" placeholder="e.g. 1994"></label>
+        <label>Where is the vehicle?*<input name="Location" placeholder="Area / village" required></label>
+      </div>
+      <div class="row">
+        <label>Current condition<select name="Condition"><option>Running</option><option>Runs but needs work</option><option>Not running</option><option>Not running for years</option><option>Partly dismantled / basket case</option></select></label>
+        <label>Rough budget<select name="Budget"><option>Not sure yet</option><option>Under ₹25,000</option><option>₹25,000 – ₹75,000</option><option>₹75,000 – ₹2,00,000</option><option>Above ₹2,00,000</option></select></label>
+      </div>
+      <label>What do you need?</label>
+      <div class="checks">
+        <label><input type="checkbox" name="Need" value="Full restoration">Full restoration</label>
+        <label><input type="checkbox" name="Need" value="Engine work">Engine work</label>
+        <label><input type="checkbox" name="Need" value="Paint & body">Paint & body</label>
+        <label><input type="checkbox" name="Need" value="Electricals">Electricals</label>
+        <label><input type="checkbox" name="Need" value="Upholstery">Upholstery</label>
+        <label><input type="checkbox" name="Need" value="Mods / custom">Mods / custom</label>
+        <label><input type="checkbox" name="Need" value="Pre-purchase inspection">Pre-purchase inspection</label>
+      </div>
+      <label>Anything else?<textarea name="Notes" placeholder="History of the vehicle, what you'd like it to look like, deadlines…"></textarea></label>
+      <div><button class="btn btn-wa" type="submit">Send on WhatsApp</button> <span class="note">&nbsp;or call <a data-tel href="#">us</a></span></div>
+      <p class="note" id="g450-err-resto"></p>
+    </form>
+
+    <!-- Parts form -->
+    <form id="g450-form-parts" data-form="parts" class="hide" novalidate>
+      <div class="row">
+        <label>Your name*<input name="Name" required></label>
+        <label>Phone / WhatsApp*<input name="Phone" type="tel" required></label>
+      </div>
+      <div class="row">
+        <label>Vehicle make & model*<input name="Vehicle" required placeholder="e.g. Maruti 800"></label>
+        <label>Year / variant<input name="Year"></label>
+      </div>
+      <div class="row">
+        <label>Part needed*<input id="g450-partname" name="Part" required placeholder="e.g. Carburettor"></label>
+        <label>Part number (if known)<input name="Part no."></label>
+      </div>
+      <div class="row">
+        <label>Preference<select name="Preference"><option>Best value</option><option>Genuine / OEM only</option><option>NOS (original, unused)</option><option>Used / reproduction OK</option></select></label>
+        <label>Delivery<select name="Delivery"><option>I'll pick up</option><option>Deliver to me</option><option>Fit it for me</option></select></label>
+      </div>
+      <label>Notes<textarea name="Notes" placeholder="Quantity, condition you want, photos will follow on WhatsApp…"></textarea></label>
+      <div><button class="btn btn-wa" type="submit">Request on WhatsApp</button></div>
+      <p class="note" id="g450-err-parts"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="margin-bottom:8px"><span class="plate">0450</span> GARAGE</div>
+      <div>Restoration · Spare parts · Mods</div>
+      <div data-cfg="town"></div>
+    </div>
+    <div>
+      <div>📞 <a data-tel href="#"></a></div>
+      <div>💬 <a data-wa="Hi 0450 Garage!" href="#">WhatsApp</a></div>
+      <div>📷 <a data-ig href="#"></a></div>
+      <div>✉️ <a data-mail href="#"></a></div>
+    </div>
+    <div class="small">
+      <div data-cfg="hours"></div>
+      <div style="margin-top:6px">© <span id="g450-yr"></span> 0450 Garage</div>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-wa fab" data-wa="Hi 0450 Garage, I have a vehicle I'd like restored." href="#" aria-label="Chat on WhatsApp">💬 WhatsApp</a>
+</div>
+
+<script>
+(function(){
+/* =========================================================================
+   ✏️  EDIT THIS BLOCK. Everything business-specific lives here.
+   ========================================================================= */
+var CONFIG = {
+  town:        "Your Town, Karnataka",          // e.g. "Hassan, Karnataka"
+  whatsapp:    "919999999999",                  // country code + number, no + or spaces
+  phone:       "+91 99999 99999",
+  email:       "hello@0450garage.in",
+  instagram:   "0450garage",                    // handle without @
+  hours:       "Mon–Sat · 9:30 AM – 7:00 PM",
+  inspection:  "Inspection: ₹___ within town (adjusted against your bill if you go ahead)",
+  inspectionText: "Doorstep inspection within town limits for ₹___. If you go ahead with the restoration, it's adjusted against your bill. Outside town: travel at actuals.",
+  pay1: "___% advance on approval, to buy parts",
+  pay2: "___% after body/paint or engine stage",
+  pay3: "Balance on delivery, after your test ride",
+  warranty: "Workmanship issues reported within ___ days / ___ km are fixed at no labour cost.",
+  buildTitle:  "Our own classic, restored.",
+  buildStory:  "Before we offered restoration to anyone, we did it on our own machine. We stripped it, sourced the parts locally and from wholesalers, rebuilt it and put it back on the road. It's the reason 0450 Restoration exists.",
+  buildBefore: "Tired paint, worn mechanicals, missing original parts.",
+  buildAfter:  "Fresh paint, rebuilt mechanicals, correct period parts, road-ready.",
+  buildPhoto:  ""                               // e.g. "assets/images/my-classic.jpg"
+};
+
+/* Parts list. Add, remove or change availability:
+   avail: "local" | "wholesale" | "order" | "rare"      v: "bike" | "car" | "both" */
+var PARTS = [
+  // Engine
+  {n:"Piston, rings & gudgeon pin kit", c:"Engine", v:"both", a:"wholesale", d:"Standard and oversize for rebores."},
+  {n:"Gasket & oil seal kit", c:"Engine", v:"both", a:"local", d:"Full set for top-end or complete rebuild."},
+  {n:"Carburettor & repair kit", c:"Engine", v:"both", a:"wholesale", d:"Jets, needles, floats, diaphragms or a complete carb."},
+  {n:"Clutch plates & springs", c:"Engine", v:"both", a:"local", d:"Friction plates, steel plates, springs, cable."},
+  {n:"Crankshaft / connecting rod kit", c:"Engine", v:"bike", a:"order", d:"Rebuild or replacement for older two- and four-strokes."},
+  {n:"Cylinder block / rebore service", c:"Engine", v:"both", a:"order", d:"Rebore and honing through local machine shops."},
+  {n:"Air filter, oil filter & spark plugs", c:"Engine", v:"both", a:"local", d:"Service consumables for most models."},
+  {n:"Silencer / exhaust", c:"Engine", v:"both", a:"wholesale", d:"Stock-look or custom; chrome or black."},
+  {n:"Radiator, hoses & water pump", c:"Engine", v:"car", a:"wholesale", d:"Cooling system refresh for classic cars."},
+  // Transmission
+  {n:"Chain & sprocket kit", c:"Transmission", v:"bike", a:"local", d:"O-ring and standard chains."},
+  {n:"Gearbox gears & bearings", c:"Transmission", v:"both", a:"order", d:"Individual gears, shafts, selector forks."},
+  {n:"Clutch plate & pressure plate (car)", c:"Transmission", v:"car", a:"wholesale", d:"Kits for Maruti, Premier, Ambassador and more."},
+  // Brakes & suspension
+  {n:"Brake shoes / pads", c:"Brakes & suspension", v:"both", a:"local", d:"Drum and disc for most models."},
+  {n:"Brake master cylinder & wheel cylinders", c:"Brakes & suspension", v:"car", a:"wholesale", d:"Kits or complete units."},
+  {n:"Front fork kit (pipes, seals, bushes)", c:"Brakes & suspension", v:"bike", a:"wholesale", d:"Pipes re-chromed or new."},
+  {n:"Rear shock absorbers", c:"Brakes & suspension", v:"both", a:"wholesale", d:"Stock-look, gas-charged or adjustable."},
+  {n:"Steering cone set & wheel bearings", c:"Brakes & suspension", v:"both", a:"local", d:"Ball races, taper bearings, wheel bearings."},
+  // Electricals
+  {n:"Wiring harness", c:"Electricals", v:"both", a:"order", d:"Ready-made or custom-built for your vehicle."},
+  {n:"Headlamp, tail lamp & indicators", c:"Electricals", v:"both", a:"wholesale", d:"Classic-style glass, chrome bezels, LED options."},
+  {n:"CDI / contact breaker, coil & regulator", c:"Electricals", v:"both", a:"wholesale", d:"Ignition and charging parts."},
+  {n:"Battery", c:"Electricals", v:"both", a:"local", d:"6V and 12V, from good brands."},
+  {n:"Speedometer & instrument cluster", c:"Electricals", v:"both", a:"rare", d:"Restored originals or reproduction units."},
+  {n:"Switches & horn", c:"Electricals", v:"both", a:"wholesale", d:"Handlebar switches, ignition switch, horn."},
+  // Body & frame
+  {n:"Fuel tank", c:"Body & frame", v:"bike", a:"rare", d:"Original tanks repaired and lined, or reproduction."},
+  {n:"Side panels & tool boxes", c:"Body & frame", v:"bike", a:"order", d:"Steel or fibre, original pattern."},
+  {n:"Mudguards / fenders", c:"Body & frame", v:"both", a:"wholesale", d:"Steel, chrome or painted."},
+  {n:"Body panels & floor pans", c:"Body & frame", v:"car", a:"order", d:"Fabricated locally or sourced from dismantlers."},
+  {n:"Bumpers & grille", c:"Body & frame", v:"car", a:"rare", d:"Re-chromed originals or reproduction."},
+  {n:"Doors, bonnet & boot lid", c:"Body & frame", v:"car", a:"rare", d:"From dismantlers and owner networks."},
+  // Wheels & tyres
+  {n:"Tyres & tubes", c:"Wheels & tyres", v:"both", a:"local", d:"Classic tread patterns and modern sizes."},
+  {n:"Spoke rims & wheel building", c:"Wheels & tyres", v:"bike", a:"wholesale", d:"Steel or alloy rims, stainless spokes, laced and trued."},
+  {n:"Wheel caps & hubcaps", c:"Wheels & tyres", v:"car", a:"rare", d:"Original or reproduction."},
+  // Trim & finishing
+  {n:"Seat (stock / custom)", c:"Trim & finishing", v:"both", a:"local", d:"Re-foamed and re-covered by local upholsterers."},
+  {n:"Rubber kit (grips, footrests, tank pads)", c:"Trim & finishing", v:"bike", a:"wholesale", d:"Period-correct patterns."},
+  {n:"Door & window beadings", c:"Trim & finishing", v:"car", a:"order", d:"Rubber seals for classic cars."},
+  {n:"Badges, emblems & decals", c:"Trim & finishing", v:"both", a:"order", d:"Metal badges and accurate decal sets."},
+  {n:"Mirrors", c:"Trim & finishing", v:"both", a:"local", d:"Classic round, bar-end or stock."},
+  {n:"Chrome re-plating service", c:"Trim & finishing", v:"both", a:"order", d:"Rims, handlebars, bumpers, trim pieces."},
+  // Controls & cables
+  {n:"Cable set (clutch, throttle, brake, speedo)", c:"Controls & cables", v:"both", a:"local", d:"Complete sets or individual cables."},
+  {n:"Handlebars & levers", c:"Controls & cables", v:"bike", a:"wholesale", d:"Stock, clip-ons, scrambler bars."},
+  {n:"Pedals, gear lever & kick lever", c:"Controls & cables", v:"both", a:"order", d:"Original or reproduction."}
+];
+
+/* ====================== No edits needed below ====================== */
+var root = document.getElementById("g450-root");
+var $ = function(s,el){return (el||root).querySelector(s)};
+var $$ = function(s,el){return Array.prototype.slice.call((el||root).querySelectorAll(s))};
+var waBase = "https://wa.me/" + CONFIG.whatsapp + "?text=";
+
+$$("[data-cfg]").forEach(function(el){ var k=el.getAttribute("data-cfg"); if(CONFIG[k]) el.textContent = CONFIG[k]; });
+$$("[data-cfg-text]").forEach(function(el){ var k=el.getAttribute("data-cfg-text"); if(CONFIG[k]) el.textContent = CONFIG[k]; });
+$$("[data-wa]").forEach(function(a){ a.href = waBase + encodeURIComponent(a.getAttribute("data-wa")); a.target="_blank"; a.rel="noopener"; });
+$$("[data-tel]").forEach(function(a){ a.href = "tel:" + CONFIG.phone.replace(/\s/g,""); if(!a.textContent || a.textContent==="us") a.textContent = CONFIG.phone; });
+$$("[data-ig]").forEach(function(a){ a.href = "https://instagram.com/" + CONFIG.instagram; a.target="_blank"; a.rel="noopener"; if(!a.textContent.trim()) a.textContent = "@" + CONFIG.instagram; });
+$$("[data-mail]").forEach(function(a){ a.href = "mailto:" + CONFIG.email; a.textContent = CONFIG.email; });
+$("#g450-yr").textContent = new Date().getFullYear();
+if (CONFIG.buildPhoto) $("#g450-build-photo").innerHTML = '<img src="'+CONFIG.buildPhoto+'" alt="'+CONFIG.buildTitle+'">';
+
+/* ---------- Parts catalogue ---------- */
+var AV = {local:["Local","b-local"], wholesale:["Wholesale · 2–5 days","b-whole"], order:["On order · 1–3 wks","b-order"], rare:["Rare hunt","b-rare"]};
+var cats = ["All categories"].concat(PARTS.map(function(p){return p.c}).filter(function(c,i,a){return a.indexOf(c)===i}));
+$("#g450-cat").innerHTML = cats.map(function(c){return "<option>"+c+"</option>"}).join("");
+var vFilter = "all";
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
+function render(){
+  var q = $("#g450-q").value.trim().toLowerCase(), c = $("#g450-cat").value;
+  var list = PARTS.filter(function(p){
+    return (c==="All categories"||p.c===c) &&
+           (vFilter==="all"||p.v===vFilter||p.v==="both") &&
+           (!q || (p.n+" "+p.d+" "+p.c).toLowerCase().indexOf(q)>-1);
+  });
+  $("#g450-parts").innerHTML = list.length ? list.map(function(p){
+    var a = AV[p.a];
+    return '<div class="part"><div class="top"><div><div class="cat">'+esc(p.c)+' · '+(p.v==="both"?"Bike & car":p.v==="bike"?"Bike":"Car")+'</div><h4>'+esc(p.n)+'</h4></div><span class="badge '+a[1]+'">'+a[0]+'</span></div><p>'+esc(p.d)+'</p><button class="ask" data-part="'+esc(p.n)+'">Ask for this →</button></div>';
+  }).join("") : '<div class="empty">No match in our common list, but we can still find it. <a href="#enquire" style="color:var(--accent)">Request it here →</a></div>';
+}
+$("#g450-q").addEventListener("input", render);
+$("#g450-cat").addEventListener("change", render);
+$$(".seg button").forEach(function(b){ b.addEventListener("click", function(){ $$(".seg button").forEach(function(x){x.classList.remove("on")}); b.classList.add("on"); vFilter=b.getAttribute("data-v"); render(); }); });
+$("#g450-parts").addEventListener("click", function(e){
+  var b = e.target.closest(".ask"); if(!b) return;
+  showTab("parts"); $("#g450-partname").value = b.getAttribute("data-part");
+  $("#enquire").scrollIntoView({behavior:"smooth"});
+});
+render();
+
+/* ---------- Tabs ---------- */
+function showTab(t){
+  $$("[data-tabbtn]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tabbtn")===t); });
+  $$("form[data-form]").forEach(function(f){ f.classList.toggle("hide", f.getAttribute("data-form")!==t); });
+}
+$$("[data-tabbtn]").forEach(function(b){ b.addEventListener("click", function(){ showTab(b.getAttribute("data-tabbtn")); }); });
+$$("[data-tab]").forEach(function(a){ a.addEventListener("click", function(){ showTab(a.getAttribute("data-tab")); }); });
+
+/* ---------- Forms → WhatsApp ---------- */
+$$("form[data-form]").forEach(function(f){
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var err = $("#g450-err-"+f.getAttribute("data-form")), missing = [];
+    $$("[required]", f).forEach(function(i){ if(!i.value.trim()) missing.push(i.name); });
+    if (missing.length){ err.textContent = "Please fill: " + missing.join(", "); err.style.color = "#f0883e"; return; }
+    err.textContent = "";
+    var title = f.getAttribute("data-form")==="parts" ? "*Spare part request: 0450 Garage*" : "*Restoration enquiry: 0450 Garage*";
+    var lines = [title], needs = [];
+    $$("input,select,textarea", f).forEach(function(i){
+      if (i.type==="checkbox"){ if(i.checked) needs.push(i.value); return; }
+      if (i.value.trim()) lines.push(i.name + ": " + i.value.trim());
+    });
+    if (needs.length) lines.push("Needs: " + needs.join(", "));
+    lines.push("(I'll share photos here)");
+    window.open(waBase + encodeURIComponent(lines.join("\n")), "_blank");
+  });
+});
+})();
+</script>
+</body>
+</html>

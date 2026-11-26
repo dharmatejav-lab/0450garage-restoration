@@ -1,0 +1,12 @@
+{
+  "name": "0450garage-restoration",
+  "version": "1.0.0",
+  "description": "0450 Garage: hometown vehicle restoration & spare parts sourcing website",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve -l 3000 .",
+    "dev": "npx --yes serve -l 3000 ."
+  },
+  "author": "Dharma Teja V",
+  "license": "UNLICENSED"
+}
