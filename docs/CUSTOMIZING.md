@@ -58,10 +58,19 @@ To add a part, copy a line and edit it. To remove one, delete the line. A new ca
 Brand colours are CSS variables at the top of the `<style>` block:
 
 ```css
---accent:#f2b705;   /* 0450 yellow */
---accent2:#d9480f;  /* rust orange */
---bg:#0f0f10;       /* background */
+--cream:#F4E9E3;    /* main background */
+--cream2:#EADCD3;   /* alternate section background */
+--brown:#331C10;    /* ink, buttons, dark sections */
 ```
+
+Each section's theme is set by its class: none (cream), `alt` (darker cream) or `dark` (brown with cream text). For example, `<section id="pricing" class="dark">`.
+
+Fonts are **Bebas Neue** (headings and wordmark) and **Outfit** (text), loaded from Google Fonts.
+
+The logo is embedded in `index.html` so the page works as a single file. Separate PNGs are in `assets/brand/`:
+- `logo-dark.png`: brown emblem with a transparent background, for light backgrounds
+- `logo-light.png`: cream emblem with a transparent background, for dark backgrounds
+- `logo-on-cream.png`: the original emblem on cream
 
 ## 5. Sections
 

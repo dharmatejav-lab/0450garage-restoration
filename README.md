@@ -37,6 +37,8 @@ Parts are sourced from local shops, wholesalers, dismantlers and owner networks.
 | Promise & FAQ | Customer guarantees and common questions |
 | **Enquiry forms** | Restoration and spare-part forms that open **WhatsApp** with the details already typed in. No backend needed |
 
+**Brand:** the official 0450 Garage identity, with the line-art classic car emblem, cream `#F4E9E3` and espresso brown `#331C10`, **Bebas Neue** for headings and **Outfit** for body text. The logo files are in [`assets/brand/`](assets/brand).
+
 **Tech:** a single self-contained `index.html` written in plain HTML, CSS and JavaScript. It has **no build step and no dependencies**. All styles are scoped under `.g450`, so the page can be embedded in another site without CSS clashes.
 
 ---
@@ -47,6 +49,7 @@ Parts are sourced from local shops, wholesalers, dismantlers and owner networks.
 0450garage-restoration/
 ├── index.html            # The entire website (HTML + scoped CSS + JS)
 ├── assets/
+│   ├── brand/            # Logo emblem: dark, light (transparent) & on-cream PNGs
 │   └── images/           # Put build photos here (e.g. my-classic.jpg)
 ├── docs/
 │   ├── CUSTOMIZING.md    # How to edit contact details, parts, pricing, photos
@@ -105,8 +108,8 @@ Run Option A or B, find your laptop's IP address (`ipconfig getifaddr en0` on ma
 Open `index.html`, scroll to the `CONFIG` block near the bottom and fill in:
 
 - [ ] `town`: your hometown
-- [ ] `whatsapp`: number with country code and no `+` (e.g. `919876543210`)
-- [ ] `phone`, `email`, `instagram`, `hours`
+- [x] `whatsapp`, `phone`, `email`, `instagram`: set from the brand card (+91 94941 44921 · 0450garage@gmail.com · @0450garage)
+- [ ] `hours`: your working hours
 - [ ] `inspection`, `inspectionText`: the inspection fee (replace `₹___`)
 - [ ] `pay1`, `pay2`: the advance and stage payment percentages
 - [ ] `warranty`: the support period in days/km
@@ -135,8 +138,9 @@ Netlify, Vercel or Cloudflare Pages also work. Point them at the repo with no bu
 
 ---
 
-## Author
+## Contact
 
-**Dharma Teja V** · 0450 Garage
+**Dharma Teja Vinnakota**, Founder · 0450 Garage
+📞 +91 94941 44921 · ✉️ 0450garage@gmail.com · 📷 [@0450garage](https://instagram.com/0450garage)
 
 © 0450 Garage. All rights reserved.
