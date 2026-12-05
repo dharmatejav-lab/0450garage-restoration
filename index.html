@@ -105,6 +105,7 @@
 @media (max-width:860px){.g450 .build{grid-template-columns:1fr}}
 .g450 .build-photo{aspect-ratio:4/3;border-radius:var(--r);border:2px dashed var(--line);background:var(--bg2);display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px;overflow:hidden}
 .g450 .build-photo img{width:100%;height:100%;object-fit:cover}
+.g450 .build-photo:has(img){padding:0;border-style:solid}
 .g450 .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .g450 .ba .card{padding:14px}
 .g450 .ba b{display:block;font-family:var(--f-disp);font-weight:400;font-size:1.1rem;letter-spacing:.2em;margin-bottom:2px}
@@ -548,7 +549,7 @@ var CONFIG = {
   buildStory:  "Before we offered restoration to anyone, we did it on our own machine. We stripped it, sourced the parts locally and from wholesalers, rebuilt it and put it back on the road. It's the reason 0450 Restoration exists.",
   buildBefore: "Tired paint, worn mechanicals, missing original parts.",
   buildAfter:  "Fresh paint, rebuilt mechanicals, correct period parts, road-ready.",
-  buildPhoto:  ""                               // e.g. "assets/images/my-classic.jpg"
+  buildPhoto:  "assets/images/my-classic.jpg"
 };
 
 /* Parts list. Add, remove or change availability:
